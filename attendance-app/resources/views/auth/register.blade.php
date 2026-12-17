@@ -36,14 +36,31 @@
 
         <div class="form-group">
             <label for="password">Password (min 6 chars)</label>
-            <input type="password" id="password" name="password" placeholder="••••••••" required>
+            <div style="position: relative;">
+                <input type="password" id="password" name="password" placeholder="••••••••" required style="padding-right: 56px;">
+                <button
+                    type="button"
+                    onclick="togglePassword('password', this)"
+                    style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #9ca3af; cursor: pointer; font-size: 0.85rem; padding: 0;"
+                >
+                    Show
+                </button>
+            </div>
         </div>
 
         <div class="form-group">
             <label for="password_confirmation">Confirm Password</label>
-            <input type="password" id="password_confirmation" name="password_confirmation" placeholder="••••••••" required>
+            <div style="position: relative;">
+                <input type="password" id="password_confirmation" name="password_confirmation" placeholder="••••••••" required style="padding-right: 56px;">
+                <button
+                    type="button"
+                    onclick="togglePassword('password_confirmation', this)"
+                    style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #9ca3af; cursor: pointer; font-size: 0.85rem; padding: 0;"
+                >
+                    Show
+                </button>
+            </div>
         </div>
-
         <button type="submit" class="btn btn-primary btn-block mt-2">
             <i data-lucide="user-plus"></i>
             Submit for Approval
@@ -54,4 +71,13 @@
         Already approved? <a href="{{ route('login') }}" class="text-link">Sign in</a>
     </p>
 </div>
+
+<script>
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+    btn.textContent = isHidden ? 'Hide' : 'Show';
+}
+</script>
 @endsection

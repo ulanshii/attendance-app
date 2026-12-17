@@ -322,22 +322,41 @@
                                 <div class="card-subtitle">{{ $emp->email }}</div>
                             </td>
                             <td colspan="5">
-                                <form action="{{ route('admin.users.update', $emp) }}" method="POST" class="inline-actions" style="justify-content: space-between;">
-                                    @csrf
-                                    <input type="time" name="shift_start" value="{{ substr($emp->shift_start, 0, 5) }}" class="inline-input" required>
-                                    <input type="time" name="shift_end" value="{{ substr($emp->shift_end, 0, 5) }}" class="inline-input" required>
-                                    <select name="rest_day" class="inline-input" required>
-                                        @foreach (['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as $day)
-                                            <option value="{{ $day }}" {{ $emp->rest_day === $day ? 'selected' : '' }}>{{ $day }}</option>
-                                        @endforeach
-                                    </select>
-                                    <input type="number" step="0.01" min="0" name="daily_rate" value="{{ $emp->daily_rate }}" class="inline-input" style="max-width: 115px;" required>
-                                    <button type="submit" class="btn btn-secondary btn-sm">
-                                        <i data-lucide="save"></i>
-                                        Update
-                                    </button>
-                                </form>
-                            </td>
+                    <!-- Form 1: Your existing Update button -->
+                    <form action="{{ route('admin.users.update', $emp) }}" method="POST" class="inline-actions" style="justify-content: space-between;">
+                        @csrf
+                        <input type="time" name="shift_start" value="{{ substr($emp->shift_start, 0, 5) }}" class="inline-input" required>
+                        <input type="time" name="shift_end" value="{{ substr($emp->shift_end, 0, 5) }}" class="inline-input" required>
+                        <select name="rest_day" class="inline-input" required>
+                            @foreach (['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as $day)
+                                <option value="{{ $day }}" {{ $emp->rest_day === $day ? 'selected' : '' }}>{{ $day }}</option>
+                            @endforeach
+                        </select>
+                        <input type="number" step="0.01" min="0" name="daily_rate" value="{{ $emp->daily_rate }}" class="inline-input" style="max-width: 115px;" required>
+                        <button type="submit" class="btn btn-secondary btn-sm">
+                            <i data-lucide="save"></i>
+                            Update
+                        </button>
+                    </form>
+
+                    <!-- Form 2: New Reset Days Worked button -->
+                    <form
+                        action="{{ route('admin.users.reset-attendance', $emp) }}"
+                        method="POST"
+                        style="margin-top: 8px; display: flex; justify-content: flex-end;"
+                        onsubmit="return confirm('Reset all worked days for this employee to 0? This cannot be undone.');"
+                    >
+                        @csrf
+                        <button
+                            type="submit"
+                            class="btn btn-sm"
+                            style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35);"
+                        >
+                            <i data-lucide="rotate-ccw"></i>
+                            Reset Days Worked
+                        </button>
+                    </form>
+                </td>
                         </tr>
                     @endforeach
                 </tbody>

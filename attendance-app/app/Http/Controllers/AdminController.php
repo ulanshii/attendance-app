@@ -132,4 +132,21 @@ public function rejectUser(User $user)
 
         return back()->with('success', 'New workplace QR generated. The previous QR is now invalid.');
     }
+
+    public function resetAttendance(User $user)
+    {
+        if ($user->role === 'admin') {
+            return back()->with('error', 'Cannot reset attendance for an admin account.');
+        }
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($user) {
+            $user->attendanceLogs()->delete();
+
+            $user->update([
+                'approved_at' => now(),
+            ]);
+        });
+
+        return back()->with('success', "{$user->name}'s worked days have been reset to 0.");
+    }
 }

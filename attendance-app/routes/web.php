@@ -36,12 +36,14 @@ Route::middleware(['auth', 'approved'])->group(function () {
     Route::get('/export/my-attendance', [ExportController::class, 'exportEmployee'])->name('export.employee');
 });
 
+
 // Admin-only routes
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::post('/users/{user}/approve', [AdminController::class, 'approveUser'])->name('users.approve');
     Route::post('/users/{user}/reject', [AdminController::class, 'rejectUser'])->name('users.reject');
     Route::post('/users/{user}/update', [AdminController::class, 'updateEmployee'])->name('users.update');
+    Route::post('/users/{user}/reset-attendance', [AdminController::class, 'resetAttendance'])->name('users.reset-attendance');
     Route::post('/qr/regenerate', [AdminController::class, 'regenerateQr'])->name('qr.regenerate');
     Route::post('/leaves/{leaveRequest}/approve', [LeaveController::class, 'approve'])->name('leaves.approve');
     Route::post('/leaves/{leaveRequest}/reject', [LeaveController::class, 'reject'])->name('leaves.reject');
