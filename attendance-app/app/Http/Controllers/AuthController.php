@@ -17,11 +17,28 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'employee_id' => ['required', 'string'],
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials)) {
+        $loginInput = trim($credentials['employee_id']);
+
+        if (filter_var($loginInput, FILTER_VALIDATE_EMAIL)) {
+            // Only admins can sign in using an email
+            $authenticated = Auth::attempt([
+                'email' => strtolower($loginInput),
+                'password' => $credentials['password'],
+                'role' => 'admin',
+            ]);
+        } else {
+            // Admins (ADMIN-01) and employees (EMP-001) can sign in using their ID
+            $authenticated = Auth::attempt([
+                'employee_id' => strtoupper($loginInput),
+                'password' => $credentials['password'],
+            ]);
+        }
+
+        if ($authenticated) {
             $request->session()->regenerate();
             $user = Auth::user();
 
@@ -37,8 +54,8 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'Invalid email or password.',
-        ])->onlyInput('email');
+            'employee_id' => 'Invalid Employee ID or password. (Employees must sign in with their Employee ID.)',
+        ])->onlyInput('employee_id');
     }
 
     public function showRegister()
@@ -54,7 +71,16 @@ class AuthController extends Controller
             'password' => ['required', 'min:6', 'confirmed'],
         ]);
 
+        // Auto-generate EMP-001, EMP-002, EMP-003...
+        $lastNumber = User::where('employee_id', 'like', 'EMP-%')
+            ->pluck('employee_id')
+            ->map(fn ($id) => (int) substr($id, 4))
+            ->max() ?? 0;
+
+        $nextEmployeeId = 'EMP-' . str_pad($lastNumber + 1, 3, '0', STR_PAD_LEFT);
+
         $user = User::create([
+            'employee_id' => $nextEmployeeId,
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),

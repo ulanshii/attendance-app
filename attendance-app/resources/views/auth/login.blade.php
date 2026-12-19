@@ -6,7 +6,6 @@
     <div class="auth-header">
         <a href="{{ route('login') }}" class="brand">
             <span>ATTENDANCE</span>
-            
         </a>
         <h1>Welcome Back</h1>
         <p class="card-subtitle">Sign in to access your attendance workspace</p>
@@ -25,8 +24,16 @@
     <form action="{{ route('login') }}" method="POST">
         @csrf
         <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="name@company.com" required autofocus>
+            <label for="employee_id">Employee ID</label>
+            <input
+                type="text"
+                id="employee_id"
+                name="employee_id"
+                value="{{ old('employee_id') }}"
+                placeholder="e.g. EMP-001"
+                required
+                autofocus
+            >
         </div>
 
         <div class="form-group">
@@ -40,6 +47,13 @@
                 >
                     Show
                 </button>
+            </div>
+            <div style="text-align: right; margin-top: 6px; font-size: 0.85rem;">
+                Forgot your Employee ID or Password?
+                {{-- Wired to the recovery page in Step 6 --}}
+                <a href="#" class="text-link" onclick="alert('Account recovery is being set up — please contact your admin for now.'); return false;">
+                    Click here
+                </a>
             </div>
         </div>
 
